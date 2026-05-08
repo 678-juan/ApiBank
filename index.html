@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante - Sistema de Pedidos</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1>🍽️ RESTAURANTE</h1>
+                    <p class="tagline">Sistema de Pedidos</p>
+                </div>
+                <div class="user-info">
+                    <div class="info-box saldo-box">
+                        <label>Saldo</label>
+                        <p class="balance" id="saldoActual">$0.00</p>
+                    </div>
+                    <div class="info-box tamalbit-box">
+                        <label>Tamalbits</label>
+                        <p class="tamalbits" id="tamalbitsTotal">0</p>
+                    </div>
+                    <div class="info-box person-id-box">
+                        <label for="personIdInput">Código:</label>
+                        <div class="person-id-input">
+                            <input type="text" id="personIdInput" placeholder="Tu código">
+                            <button type="button" id="btnCargarPersona">OK</button>
+                        </div>
+                        <p class="person-name" id="personaNombre"></p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="main-content">
+            <div class="page-actions">
+                <a href="historial.html" class="btn-page-link">Ver historial</a>
+            </div>
+            <div id="mensaje" class="mensaje" style="display:none;"></div>
+            
+            <div class="menu-section">
+                <h2>Menú</h2>
+                <div id="productosContainer" class="productos-grid">
+                    <p class="loading">Cargando menú...</p>
+                </div>
+            </div>
+
+            <div class="carrito-section">
+                <h2>Tu Carrito</h2>
+                <div class="carrito-content">
+                    <div id="carritoItems" class="carrito-items">
+                        <p class="carrito-vacio">El carrito está vacío</p>
+                    </div>
+                    <div class="carrito-resumen">
+                        <div class="resumen-item">
+                            <span>Subtotal:</span>
+                            <span id="carritoSubtotal">$0.00</span>
+                        </div>
+                        <div class="resumen-item total">
+                            <span>Total:</span>
+                            <span id="carritoTotal">$0.00</span>
+                        </div>
+                        <form id="formCarrito" class="carrito-form">
+                            <div class="form-field">
+                                <label for="descripcionCarrito">Notas:</label>
+                                <textarea 
+                                    id="descripcionCarrito" 
+                                    name="descripcion"
+                                    placeholder="Observaciones..."
+                                    rows="2"
+                                ></textarea>
+                            </div>
+                            <input type="hidden" id="usuario" name="usuario">
+                            <button type="submit" class="btn-submit btn-checkout">Pagar</button>
+                            <button type="button" class="btn-limpiar" id="btnLimpiarCarrito">Limpiar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <p>Restaurante © 2024 - Sistema de Pedidos</p>
+        </footer>
+
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
